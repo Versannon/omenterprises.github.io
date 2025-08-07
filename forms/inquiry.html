@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inquiry Form - Dad's Multi-Service Business</title>
+  <link rel="stylesheet" href="../styles.css"/>
+</head>
+<body class="dark-theme parallax-form-bg">
+  <script>
+    function toggleTshirtSubsection(val) {
+      var sub = document.getElementById('tshirt-subsection');
+      if (val === 'Customized T-Shirts') {
+        sub.style.display = '';
+      } else {
+        sub.style.display = 'none';
+      }
+    }
+  </script>
+  <header>
+    <nav class="navbar">
+      <div class="logo"><img src="../images/Business_logo.jpg" alt="OM Enterprises Logo" class="business-logo" /> OM Enterprises</div>
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="../index.html#gallery">Gallery</a></li>
+        <li><a href="inquiry.html">Inquiry</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+      <div class="lang-switcher" id="lang-switcher">
+        <button id="lang-en" class="lang-btn active">EN</button>
+        <button id="lang-mr" class="lang-btn">MR</button>
+      </div>
+    </nav>
+  </header>
+  <section class="form-section" id="inquiry">
+    <h2 id="form-title">Inquiry Form</h2>
+    <form id="inquiry-form" class="contact-form styled-form" method="POST" enctype="multipart/form-data" autocomplete="off">
+      <div class="form-group">
+        <label for="name" class="form-label" id="form-name-label">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your name" />
+      </div>
+      <div class="form-group">
+        <label for="email" class="form-label" id="form-email-label">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email" />
+      </div>
+      <div class="form-group">
+        <label for="phone" class="form-label" id="form-phone-label">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" />
+      </div>
+      <div class="form-group">
+        <label for="message" class="form-label" id="form-message-label">Message</label>
+        <textarea id="message" name="message" placeholder="Type your inquiry here..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="service" class="form-label" id="form-service-label">Service</label>
+        <select id="service" name="service" required onchange="toggleTshirtSubsection(this.value)">
+          <option value="" disabled selected>Select a service</option>
+          <option value="Waterproofing">Waterproofing</option>
+          <option value="Bird Net Installation">Bird Net Installation</option>
+          <option value="Painting & Renovation">Painting & Renovation</option>
+          <option value="Tote Bags">Tote Bags</option>
+          <option value="Customized T-Shirts">Customized T-Shirts</option>
+        </select>
+        <div id="tshirt-subsection" style="display:none; margin-top:1rem;">
+          <label for="tshirt-type" class="form-label">T-Shirt Type</label>
+          <select id="tshirt-type" name="tshirt-type">
+            <option value="" disabled selected>Select type</option>
+            <option value="Sports">Sports</option>
+            <option value="Casual">Casual</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" id="form-submit">Submit Inquiry</button>
+    </form>
+    <button onclick="window.history.back()" class="back-btn">Back</button>
+  </section>
+  <style>
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      background: #181828;
+      border-radius: 2rem;
+      padding: 0.2rem 0.4rem;
+      box-shadow: 0 2px 8px rgba(80,0,120,0.15);
+      margin-left: 1rem;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.5rem 1.1rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      outline: none;
+    }
+    .lang-btn.active, .lang-btn:focus {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffe066;
+      box-shadow: 0 0 0 2px #ffe06644;
+    }
+    .lang-btn:not(.active):hover {
+      background: #22224a;
+      color: #ffe066;
+    }
+    .styled-form {
+      max-width: 480px;
+      margin: 2rem auto;
+      background: rgba(24, 24, 40, 0.95);
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 24px rgba(80,0,120,0.18);
+      padding: 2rem 2.5rem 1.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .form-label {
+      color: #ffe066;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .styled-form input[type="text"],
+    .styled-form input[type="email"],
+    .styled-form input[type="tel"],
+    .styled-form textarea {
+      background: #22224a;
+      color: #fff;
+      border: 1.5px solid #6a11cb;
+      border-radius: 0.7rem;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      transition: border 0.2s;
+    }
+    .styled-form input[type="text"]:focus,
+    .styled-form input[type="email"]:focus,
+    .styled-form input[type="tel"]:focus,
+    .styled-form textarea:focus {
+      border: 1.5px solid #ffe066;
+      outline: none;
+    }
+    .styled-form select {
+      background: #22224a;
+      color: #fff;
+      border: 1.5px solid #6a11cb;
+      border-radius: 0.7rem;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 6.646a.5.5 0 0 1 .708 0L8 9.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.2em;
+      transition: border 0.2s;
+    }
+    .styled-form select:focus {
+      border: 1.5px solid #ffe066;
+      outline: none;
+    }
+    .styled-form select option {
+      color: #22224a;
+      background: #ffe066;
+    }
+    .styled-form button[type="submit"] {
+      background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffe066;
+      border: none;
+      border-radius: 2rem;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+      box-shadow: 0 2px 8px rgba(80,0,120,0.12);
+      transition: background 0.2s, color 0.2s;
+    }
+    .styled-form button[type="submit"]:hover {
+      background: #22224a;
+      color: #ffe066;
+    }
+    @media (max-width: 600px) {
+      .styled-form {
+        padding: 1.2rem 0.7rem;
+      }
+    }
+    /* Add any additional custom styles here */
+  </style>
+  <script>
+    // Language Switcher
+    const translations = {
+      en: {
+        "form-title": "Inquiry Form",
+        "form-name-label": "Name",
+        "form-name-placeholder": "Enter your name",
+        "form-phone-label": "Phone Number",
+        "form-phone-placeholder": "Enter your phone number",
+        "form-email-label": "Email",
+        "form-email-placeholder": "Enter your email",
+        "form-address-label": "Address",
+        "form-address-placeholder": "Enter your address",
+        "form-message-label": "Message",
+        "form-message-placeholder": "Type your inquiry here...",
+        "form-submit": "Submit Inquiry",
+        "form-service-label": "Service",
+        "form-service-placeholder": "Select a service"
+      },
+      mr: {
+        "form-title": "चौकशी फॉर्म",
+        "form-name-label": "नाव",
+        "form-name-placeholder": "तुमचे नाव टाका",
+        "form-phone-label": "फोन नंबर",
+        "form-phone-placeholder": "तुमचा फोन नंबर टाका",
+        "form-email-label": "ईमेल",
+        "form-email-placeholder": "तुमचा ईमेल टाका",
+        "form-address-label": "पत्ता",
+        "form-address-placeholder": "तुमचा पत्ता टाका",
+        "form-message-label": "संदेश",
+        "form-message-placeholder": "इथे तुमची चौकशी लिहा...",
+        "form-submit": "चौकशी पाठवा",
+        "form-service-label": "सेवा",
+        "form-service-placeholder": "सेवा निवडा"
+      }
+    };
+
+    function setLanguage(lang, sync = true) {
+      for (const id in translations[lang]) {
+        const el = document.getElementById(id);
+        if (el) {
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            el.placeholder = translations[lang][id];
+          } else if (el.tagName === 'SELECT') {
+            el.options[0].text = translations[lang]["form-service-placeholder"];
+            el.previousElementSibling.textContent = translations[lang][id];
+          } else {
+            el.textContent = translations[lang][id];
+          }
+        }
+      }
+      document.documentElement.lang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+      document.getElementById('lang-mr').classList.toggle('active', lang === 'mr');
+      if (sync) {
+        window.postMessage({ type: 'LANG_CHANGE', lang }, '*');
+      }
+    }
+
+    document.getElementById('lang-en').onclick = () => setLanguage('en');
+    document.getElementById('lang-mr').onclick = () => setLanguage('mr');
+
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'LANG_CHANGE') {
+        setLanguage(e.data.lang, false);
+      }
+    });
+
+    const savedLang = localStorage.getItem('lang') || 'en';
+    setLanguage(savedLang, false);
+  </script>
+</body>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+      const formData = new FormData(form);
+      // Ensure tshirt-type is included if visible
+      const tshirtType = document.getElementById('tshirt-type');
+      if (tshirtType && tshirtType.value) {
+        formData.append('tshirt-type', tshirtType.value);
+      }
+          fetch(form.action, {
+            method: 'POST',
+            body: formData
+          })
+          .then(res => res.json())
+          .then(data => {
+            if (data.success) {
+              alert('Form Sent successfully!!. We will get in touch with you soon.');
+              form.reset();
+            } else {
+              alert('There was an error sending your form. Please try again.');
+            }
+          })
+          .catch(() => {
+            alert('There was an error sending your form. Please try again.');
+          });
+        });
+      }
+    });
+  </script>
+</html>
